@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b17">
+  <meta name="description" content="NOVEXA EV connects you with electric vehicles from trusted vehicle partners in Ghana and beyond.">
+  <title>NOVEXA EV — Drive the Future</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#10221d;--muted:#64736e;--green:#b8f36b;--deep:#071b17;--paper:#f5f7f3;--white:#fff;--line:#e4eae3}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
+    a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1160px,92%);margin:auto}
+    header{background:rgba(7,27,23,.97);color:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #244038}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:800 22px Manrope,sans-serif;letter-spacing:.04em}.brand span{color:var(--green)}
+    .links{display:flex;gap:26px;align-items:center;font-size:14px;color:#d6e2dc}.links a:hover{color:var(--green)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:13px 20px;background:var(--green);color:#10221d;font-weight:700;cursor:pointer}
+    .btn.dark{background:var(--deep);color:#fff}.btn.outline{background:transparent;border:1px solid #b8c9c0;color:#fff}
+    .hero{background:radial-gradient(circle at 80% 20%,#244a3e 0,#102b23 34%,#071b17 72%);color:#fff;padding:86px 0 78px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.03fr .97fr;align-items:center;gap:40px}.eyebrow{color:var(--green);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:11px}
+    h1,h2,h3{font-family:Manrope,sans-serif}h1{font-size:clamp(42px,6vw,70px);line-height:1.04;letter-spacing:-.055em;margin:18px 0}
+    .hero p{color:#c6d5ce;line-height:1.7;max-width:520px;font-size:17px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .hero-visual{min-height:340px;border-radius:28px;background:linear-gradient(145deg,#dce9df,#879e91);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .hero-visual img{width:100%;height:100%;min-height:340px;object-fit:cover;display:block}.visual-tag{position:absolute;bottom:18px;left:18px;background:#071b17d9;color:#fff;border:1px solid #ffffff35;border-radius:14px;padding:12px 15px;font-size:12px}
+    section{padding:76px 0}.section-head{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:28px}.section-head h2{font-size:clamp(28px,4vw,42px);margin:8px 0 0;letter-spacing:-.04em}.section-head p{color:var(--muted);max-width:440px;line-height:1.6;margin:0}
+    .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}.filter{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;color:#45564f;cursor:pointer}.filter.active{background:var(--deep);color:#fff;border-color:var(--deep)}
+    .cars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.car{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}.car-img{height:190px;background:#e5ebe5;overflow:hidden}.car-img img{width:100%;height:100%;object-fit:cover;display:block}.car-body{padding:19px}.car-type{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#6b8175;font-weight:700}.car h3{font-size:20px;margin:8px 0}.car p{font-size:13px;color:var(--muted);line-height:1.55;min-height:40px}.car-foot{display:flex;align-items:center;justify-content:space-between;margin-top:18px;gap:10px}.status{font-size:11px;background:#f0f5ec;color:#4b6b3e;border-radius:30px;padding:7px 10px}
+    .notice{font-size:12px;color:#65756e;margin-top:18px;line-height:1.6}
+    .why{background:#eaf0e8}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{background:#fff;border:1px solid #dfe7dd;border-radius:18px;padding:23px}.feature .num{font:800 13px Manrope;color:#73904e}.feature h3{margin:12px 0 8px}.feature p{color:var(--muted);line-height:1.6;font-size:14px;margin:0}
+    .partner{background:var(--deep);color:#fff}.partner p{color:#c2d0c9;line-height:1.7;max-width:620px}.partner-box{display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap}
+    .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px}.contact-copy p{color:var(--muted);line-height:1.7}.form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:13px}.form label{font-size:13px;font-weight:700}.form input,.form select,.form textarea{width:100%;margin-top:7px;border:1px solid #dce5dc;border-radius:11px;padding:12px;background:#fbfcfa;color:var(--ink)}.form textarea{min-height:105px;resize:vertical}.form small{color:var(--muted);line-height:1.5}
+    footer{background:#05130f;color:#c6d3cc;padding:30px 0}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}.footer-brand{font:800 18px Manrope;color:#fff}
+    .mobile-menu{display:none}
+    @media(max-width:800px){.hero-grid,.contact-grid{grid-template-columns:1fr}.hero{padding:60px 0}.hero-visual{min-height:250px}.hero-visual img{min-height:250px}.cars{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:12px}.links{gap:14px}}
+    @media(max-width:560px){.nav{height:66px}.links a:not(.btn){display:none}.links .btn{padding:10px 14px;font-size:12px}.cars{grid-template-columns:1fr}.car-img{height:210px}section{padding:58px 0}h1{font-size:45px}.hero p{font-size:15px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">NOVEXA <span>EV</span></a>
+    <nav class="links" aria-label="Main navigation">
+      <a href="#vehicles">Vehicles</a><a href="#why">Why NOVEXA</a><a href="#partners">Partners</a>
+      <a class="btn" href="#contact">Get a quote</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Electric mobility, made easier</div>
+        <h1>Drive the<br><span style="color:var(--green)">future.</span></h1>
+        <p>Explore electric vehicles and connect with vehicle suppliers through one simple online experience. Starting in Ghana, with an international outlook.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#vehicles">Explore vehicles</a>
+          <a class="btn outline" href="#partners">Become a partner</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=1200&q=85" alt="Modern electric vehicle charging">
+        <div class="visual-tag">NOVEXA EV · YOUR ELECTRIC JOURNEY STARTS HERE</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vehicles">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="eyebrow" style="color:#68834e">Explore the range</div><h2>Find your next EV.</h2></div>
+        <p>Browse example vehicle categories. Listings are demonstration content until NOVEXA EV signs supplier agreements and verifies availability.</p>
+      </div>
+      <div class="filters" aria-label="Vehicle filters">
+        <button class="filter active" data-filter="all">All vehicles</button>
+        <button class="filter" data-filter="suv">SUVs</button>
+        <button class="filter" data-filter="sedan">Sedans</button>
+        <button class="filter" data-filter="commercial">Commercial</button>
+      </div>
+      <div class="cars">
+        <article class="car" data-category="suv">
+          <div class="car-img"><img src="https://images.unsplash.com/photo-1597007030739-6d2e5e9b5f4b?auto=format&fit=crop&w=900&q=80" alt="Electric SUV example"></div>
+          <div class="car-body"><div class="car-type">SUV · Example category</div><h3>Electric SUV</h3><p>Roomy electric mobility for family and everyday journeys.</p><div class="car-foot"><span class="status">Enquire for availability</span><a href="#contact" class="btn dark">Enquire</a></div></div>
+        </article>
+        <article class="car" data-category="sedan">
+          <div class="car-img"><img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80" alt="Electric sedan example" onerror="this.src='https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80'"></div>
+          <div class="car-body"><div class="car-type">Sedan · Example category</div><h3>Electric Sedan</h3><p>A refined option for commuting and longer road trips.</p><div class="car-foot"><span class="status">Enquire for availability</span><a href="#contact" class="btn dark">Enquire</a></div></div>
+        </article>
+        <article class="car" data-category="commercial">
+          <div class="car-img"><img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=900&q=80" alt="Commercial electric vehicle example"></div>
+          <div class="car-body"><div class="car-type">Commercial · Example category</div><h3>Electric Van</h3><p>Explore electric transport options for business operations.</p><div class="car-foot"><span class="status">Enquire for availability</span><a href="#contact" class="btn dark">Enquire</a></div></div>
+        </article>
+      </div>
+      <p class="notice">Important: These are illustrative categories, not confirmed inventory or offers. No price, specification, warranty or delivery promise is being made. Final details must come from an authorised supplier.</p>
+    </div>
+  </section>
+
+  <section class="why" id="why">
+    <div class="wrap">
+      <div class="section-head"><div><div class="eyebrow" style="color:#68834e">A simpler way to explore EVs</div><h2>Why NOVEXA EV?</h2></div><p>We help customers discover options and connect with the right vehicle partners.</p></div>
+      <div class="features">
+        <div class="feature"><div class="num">01 / DISCOVER</div><h3>Explore options</h3><p>Browse vehicle categories and learn what to ask before choosing an EV.</p></div>
+        <div class="feature"><div class="num">02 / CONNECT</div><h3>Talk to suppliers</h3><p>Send an enquiry so an approved vehicle partner can confirm current details.</p></div>
+        <div class="feature"><div class="num">03 / MOVE FORWARD</div><h3>Buy with clarity</h3><p>Get official pricing, inspection, payment and delivery information directly from the supplier.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="partner" id="partners">
+    <div class="wrap partner-box">
+      <div><div class="eyebrow">For dealers, importers and EV brands</div><h2 style="font-size:clamp(28px,4vw,42px);margin:10px 0">Let's move electric mobility forward.</h2><p>NOVEXA EV is interested in authorised online dealership and referral partnerships with established vehicle suppliers in Ghana and international markets.</p></div>
+      <a class="btn" href="#contact">Discuss a partnership</a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-copy"><div class="eyebrow" style="color:#68834e">Start a conversation</div><h2 style="font-size:38px;letter-spacing:-.04em">What are you looking for?</h2><p>Tell us whether you're interested in buying an EV or partnering with NOVEXA EV. This starter form opens an email draft on your device; it does not submit data to a server.</p><p><strong>Email:</strong> Add your official business email before publishing.</p></div>
+      <form class="form" id="enquiryForm">
+        <label>Your name<input name="name" required placeholder="Enter your name"></label>
+        <label>Email address<input name="email" type="email" required placeholder="you@example.com"></label>
+        <label>I'm interested in
+          <select name="interest"><option>Buying an electric vehicle</option><option>Becoming a vehicle supplier partner</option><option>Fleet or business vehicles</option><option>General information</option></select>
+        </label>
+        <label>Message<textarea name="message" required placeholder="Tell us what you are looking for..."></textarea></label>
+        <button class="btn dark" type="submit">Prepare enquiry</button>
+        <small>This demo form uses your device's email app. A live website form will need a configured form service or backend.</small>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap footer-row"><div><div class="footer-brand">NOVEXA EV</div><div style="margin-top:6px">Drive the Future.</div></div><div>© <span id="year"></span> NOVEXA EV. All rights reserved.</div><div>Ghana · International</div></div></footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.querySelectorAll('.filter').forEach(button => {
+    button.addEventListener('click', () => {
+      document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
+      button.classList.add('active');
+      const filter = button.dataset.filter;
+      document.querySelectorAll('.car').forEach(card => {
+        card.style.display = filter === 'all' || card.dataset.category === filter ? '' : 'none';
+      });
+    });
+  });
+  document.getElementById('enquiryForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(event.target);
+    const subject = encodeURIComponent('NOVEXA EV enquiry: ' + data.get('interest'));
+    const body = encodeURIComponent(
+      'Name: ' + data.get('name') + '\\nEmail: ' + data.get('email') +
+      '\\nInterest: ' + data.get('interest') + '\\n\\nMessage:\\n' + data.get('message')
+    );
+    alert('Before using this form publicly, add NOVEXA EV\\'s official email address in the website code.');
+    window.location.href = 'mailto:REPLACE-WITH-YOUR-EMAIL@example.com?subject=' + subject + '&body=' + body;
+  });
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  }
+</script>
+</body>
+</html>

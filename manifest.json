@@ -1,0 +1,12 @@
+{
+  "name": "NOVEXA EV",
+  "short_name": "NOVEXA EV",
+  "description": "Explore electric vehicles and connect with vehicle suppliers.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f3",
+  "theme_color": "#071b17",
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}
