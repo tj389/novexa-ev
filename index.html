@@ -205,43 +205,29 @@ function filterVehicles() {
   const condition = document.getElementById('condition-filter').value;
 
   document.querySelectorAll('.car').forEach(card => {
-    const categoryMatch =
-      activeCategory === 'all' ||
-      card.dataset.category === activeCategory;
+    const categoryMatch = activeCategory === 'all' || card.dataset.category === activeCategory;
+    const manufacturerMatch = !manufacturer || card.dataset.manufacturer === manufacturer;
+    const conditionMatch = !condition || card.dataset.condition === condition;
 
-    const manufacturerMatch =
-      !manufacturer ||
-      card.dataset.manufacturer === manufacturer;
-
-    const conditionMatch =
-      !condition ||
-      card.dataset.condition === condition;
-
-    card.style.display =
-      categoryMatch && manufacturerMatch && conditionMatch
-        ? ''
-        : 'none';
+    card.style.display = categoryMatch && manufacturerMatch && conditionMatch ? '' : 'none';
   });
 }
 
-document.querySelectorAll('.filter').forEach(button => {
-  button.addEventListener('click', () => {
-    activeCategory = button.dataset.filter;
+document.addEventListener('click', event => {
+  const button = event.target.closest('.filter[data-filter]');
+  if (!button) return;
 
-    document.querySelectorAll('.filter').forEach(item => {
-      item.classList.remove('active');
-    });
+  activeCategory = button.dataset.filter;
 
-    button.classList.add('active');
-    filterVehicles();
+  document.querySelectorAll('.filter[data-filter]').forEach(item => {
+    item.classList.toggle('active', item === button);
   });
+
+  filterVehicles();
 });
 
-document.getElementById('manufacturer-filter')
-  .addEventListener('change', filterVehicles);
-
-document.getElementById('condition-filter')
-  .addEventListener('change', filterVehicles);
+document.getElementById('manufacturer-filter').addEventListener('change', filterVehicles);
+document.getElementById('condition-filter').addEventListener('change', filterVehicles);
   document.getElementById('enquiryForm').addEventListener('submit', event => {
     event.preventDefault();
     const data = new FormData(event.target);
