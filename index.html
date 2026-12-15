@@ -198,16 +198,50 @@
 <footer><div class="wrap footer-row"><div><div class="footer-brand">NOVEXA EV</div><div style="margin-top:6px">Drive the Future.</div></div><div>© <span id="year"></span> NOVEXA EV. All rights reserved.</div><div>Ghana · International</div></div></footer>
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
-  document.querySelectorAll('.filter').forEach(button => {
-    button.addEventListener('click', () => {
-      document.querySelectorAll('.filter').forEach(b => b.classList.remove('active'));
-      button.classList.add('active');
-      const filter = button.dataset.filter;
-      document.querySelectorAll('.car').forEach(card => {
-        card.style.display = filter === 'all' || card.dataset.category === filter ? '' : 'none';
-      });
-    });
+  let activeCategory = 'all';
+
+function filterVehicles() {
+  const manufacturer = document.getElementById('manufacturer-filter').value;
+  const condition = document.getElementById('condition-filter').value;
+
+  document.querySelectorAll('.car').forEach(card => {
+    const categoryMatch =
+      activeCategory === 'all' ||
+      card.dataset.category === activeCategory;
+
+    const manufacturerMatch =
+      !manufacturer ||
+      card.dataset.manufacturer === manufacturer;
+
+    const conditionMatch =
+      !condition ||
+      card.dataset.condition === condition;
+
+    card.style.display =
+      categoryMatch && manufacturerMatch && conditionMatch
+        ? ''
+        : 'none';
   });
+}
+
+document.querySelectorAll('.filter').forEach(button => {
+  button.addEventListener('click', () => {
+    activeCategory = button.dataset.filter;
+
+    document.querySelectorAll('.filter').forEach(item => {
+      item.classList.remove('active');
+    });
+
+    button.classList.add('active');
+    filterVehicles();
+  });
+});
+
+document.getElementById('manufacturer-filter')
+  .addEventListener('change', filterVehicles);
+
+document.getElementById('condition-filter')
+  .addEventListener('change', filterVehicles);
   document.getElementById('enquiryForm').addEventListener('submit', event => {
     event.preventDefault();
     const data = new FormData(event.target);
