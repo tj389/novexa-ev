@@ -203,15 +203,29 @@
 function filterVehicles() {
   const manufacturer = document.getElementById('manufacturer-filter').value;
   const condition = document.getElementById('condition-filter').value;
+  const budget = document.getElementById('budget-filter').value;
 
   document.querySelectorAll('.car').forEach(card => {
-    const categoryMatch = activeCategory === 'all' || card.dataset.category === activeCategory;
-    const manufacturerMatch = !manufacturer || card.dataset.manufacturer === manufacturer;
-    const conditionMatch = !condition || card.dataset.condition === condition;
+    const categoryMatch = activeCategory === 'all' ||
+      card.dataset.category === activeCategory;
 
-    card.style.display = categoryMatch && manufacturerMatch && conditionMatch ? '' : 'none';
+    const manufacturerMatch = !manufacturer ||
+      card.dataset.manufacturer === manufacturer;
+
+    const conditionMatch = !condition ||
+      card.dataset.condition === condition;
+
+    const budgetMatch = !budget ||
+      card.dataset.budget === budget;
+
+    card.style.display =
+      categoryMatch && manufacturerMatch &&
+      conditionMatch && budgetMatch ? '' : 'none';
   });
 }
+
+document.getElementById('budget-filter')
+  .addEventListener('change', filterVehicles);
 
 document.addEventListener('click', event => {
   const button = event.target.closest('.filter[data-filter]');
