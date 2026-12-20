@@ -1,4 +1,4 @@
-const CACHE = "novexa-ev-v4";
+const CACHE = "novexa-ev-v6";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
