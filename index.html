@@ -115,14 +115,7 @@
         <option value="used">Used</option>
       </select>
 
-      <select id="budget-filter">
-        <option value="">All budgets</option>
-        <option value="under-20000">Under $20,000</option>
-        <option value="20000-40000">$20,000 – $40,000</option>
-        <option value="40000-60000">$40,000 – $60,000</option>
-        <option value="60000-100000">$60,000 – $100,000</option>
-        <option value="over-100000">Above $100,000</option>
-      </select>
+      
     </div>
 
     
@@ -233,7 +226,6 @@
 function filterVehicles() {
   const manufacturer = document.getElementById('manufacturer-filter').value;
   const condition = document.getElementById('condition-filter').value;
-  const budget = document.getElementById('budget-filter').value;
 
   document.querySelectorAll('.car').forEach(card => {
     const categoryMatch = activeCategory === 'all' ||
@@ -245,12 +237,8 @@ function filterVehicles() {
     const conditionMatch = !condition ||
       card.dataset.condition === condition;
 
-    const budgetMatch = !budget ||
-      card.dataset.budget === budget;
-
     card.style.display =
-      categoryMatch && manufacturerMatch &&
-      conditionMatch && budgetMatch ? '' : 'none';
+      categoryMatch && manufacturerMatch && conditionMatch ? '' : 'none';
   });
 }
 
