@@ -268,7 +268,7 @@ document.getElementById('condition-filter').addEventListener('change', filterVeh
       'Name: ' + data.get('name') + '\\nEmail: ' + data.get('email') +
       '\\nInterest: ' + data.get('interest') + '\\n\\nMessage:\\n' + data.get('message')
     );
-    alert("Before using this form publicly, add NOVEXA EV's official email address in the website code.");
+    
     window.location.href = 'mailto:novexaev.official01@gmail.com?subject=' + subject + '&body=' + body;
   });
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
