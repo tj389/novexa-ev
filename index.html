@@ -164,7 +164,37 @@
       
     </div>
 
-    
+
+    <div class="compare-section" style="margin:25px 0">
+  <h2>Compare Vehicles</h2>
+  <p>Select vehicles to compare their details.</p>
+
+  <label>
+    <input type="checkbox" class="compare-vehicle" value="Tesla Cybertruck">
+    Tesla Cybertruck
+  </label><br>
+
+  <label>
+    <input type="checkbox" class="compare-vehicle" value="BYD Atto 3">
+    BYD Atto 3
+  </label><br>
+
+  <label>
+    <input type="checkbox" class="compare-vehicle" value="BMW i4">
+    BMW i4
+  </label><br>
+
+  <label>
+    <input type="checkbox" class="compare-vehicle" value="Toyota Land Cruiser">
+    Toyota Land Cruiser
+  </label><br>
+
+  <button class="btn" type="button" onclick="compareVehicles()">
+    Compare selected vehicles
+  </button>
+
+  <div id="comparison-result"></div>
+    </div>
 <div class="cars">
 
   <div class="car" data-category="commercial" data-manufacturer="Tesla" data-condition="new">
