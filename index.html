@@ -41,6 +41,31 @@
     }
     .cars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.car{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}.car-img{height:190px;background:#e5ebe5;overflow:hidden}.car-img img{width:100%;height:100%;object-fit:cover;display:block}.car-body{padding:19px}.car-type{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:#6b8175;font-weight:700}.car h3{font-size:20px;margin:8px 0}.car p{font-size:13px;color:var(--muted);line-height:1.55;min-height:40px}.car-foot{display:flex;align-items:center;justify-content:space-between;margin-top:18px;gap:10px}.status{font-size:11px;background:#f0f5ec;color:#4b6b3e;border-radius:30px;padding:7px 10px}
     .notice{font-size:12px;color:#65756e;margin-top:18px;line-height:1.6}
+    .brand-list{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+}
+
+.brand-list span{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:65px;
+  padding:14px;
+  background:#ffffff;
+  border:1px solid #2563a6;
+  border-radius:14px;
+  color:#071a35;
+  font-weight:700;
+  text-align:center;
+}
+
+@media(max-width:700px){
+  .brand-list{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
     .why{background:#eaf0e8}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{background:#fff;border:1px solid #dfe7dd;border-radius:18px;padding:23px}.feature .num{font:800 13px Manrope;color:#73904e}.feature h3{margin:12px 0 8px}.feature p{color:var(--muted);line-height:1.6;font-size:14px;margin:0}
     .partner{background:var(--deep);color:#fff}.partner p{color:#c2d0c9;line-height:1.7;max-width:620px}.partner-box{display:flex;justify-content:space-between;align-items:center;gap:25px;flex-wrap:wrap}
     .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px}.contact-copy p{color:var(--muted);line-height:1.7}.form{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:13px}.form label{font-size:13px;font-weight:700}.form input,.form select,.form textarea{width:100%;margin-top:7px;border:1px solid #dce5dc;border-radius:11px;padding:12px;background:#fbfcfa;color:var(--ink)}.form textarea{min-height:105px;resize:vertical}.form small{color:var(--muted);line-height:1.5}
@@ -194,6 +219,37 @@
     <p class="notice">Important: These are illustrative categories, not confirmed inventory or offers. No price, specification, warranty or delivery promise is being made. Final details must come from an authorised supplier.</p>
   </div>
 </section>
+  <section id="brands">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">OUR VEHICLE BRANDS</div>
+        <h2>Explore Vehicle Brands</h2>
+      </div>
+      <p>Explore vehicle brands available through our supplier network.</p>
+    </div>
+
+    <div class="brand-list">
+      <span>BYD</span>
+      <span>Changan</span>
+      <span>Deepal</span>
+      <span>Nevo</span>
+      <span>GAC Aion</span>
+      <span>Zeekr</span>
+      <span>Jetour</span>
+      <span>Xiaomi</span>
+      <span>AVATR</span>
+      <span>Trumpchi</span>
+      <span>FAW-Volkswagen</span>
+      <span>Jetta</span>
+    </div>
+
+    <p class="notice">
+      Brand listings are for discovery. Vehicle availability and supplier
+      authorisation must be confirmed.
+    </p>
+  </div>
+  </section>
 
   <section class="why" id="why">
     <div class="wrap">
