@@ -480,19 +480,38 @@ function filterVehicles() {
   const result = document.getElementById('comparison-result');
 
   if (selected.length < 2) {
-    result.innerHTML = '<p>Please select at least two vehicles to compare.</p>';
+    result.innerHTML = '<p>Please select at least two vehicles.</p>';
     return;
   }
 
-  let output = '<h3>Vehicle Comparison</h3><ul>';
+  let output = '<h3>Vehicle Comparison</h3><table border="1" cellpadding="10"><tr><th>Vehicle</th><th>Manufacturer</th><th>Category</th><th>Condition</th><th>Price</th><th>Availability</th></tr>';
 
   selected.forEach(item => {
-    output += '<li>' + item.value + '</li>';
+    const card = [...document.querySelectorAll('.car')].find(card =>
+      card.textContent.includes(item.value)
+    );
+
+    if (card) {
+      const text = card.textContent;
+      const get = label => {
+        const match = text.match(new RegExp(label + ':\\s*([^\\n]+)', 'i'));
+        return match ? match[1].trim() : 'Not confirmed';
+      };
+
+      output += '<tr><td>' + item.value + '</td><td>' +
+        (item.value.includes('Tesla') ? 'Tesla' :
+        item.value.includes('BYD') ? 'BYD' :
+        item.value.includes('BMW') ? 'BMW' : 'Toyota') +
+        '</td><td>' + get('Category') +
+        '</td><td>' + get('Condition') +
+        '</td><td>' + get('Price') +
+        '</td><td>' + get('Availability') + '</td></tr>';
+    }
   });
 
-  output += '</ul>';
+  output += '</table>';
   result.innerHTML = output;
-}
+  }
 }
 
 
