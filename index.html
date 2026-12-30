@@ -123,6 +123,12 @@
       <button class="filter" data-filter="suv">SUVs</button>
       <button class="filter" data-filter="sedan">Sedans</button>
       <button class="filter" data-filter="commercial">Commercial</button>
+      <input
+  type="search"
+  id="vehicle-search"
+  placeholder="Search vehicle or model..."
+  aria-label="Search vehicles"
+/>
 
       <select id="manufacturer-filter">
         <option value="">All manufacturers</option>
@@ -309,6 +315,7 @@
 function filterVehicles() {
   const manufacturer = document.getElementById('manufacturer-filter').value;
   const condition = document.getElementById('condition-filter').value;
+  const search = document.getElementById('vehicle-search').value.toLowerCase().trim();
 
   document.querySelectorAll('.car').forEach(card => {
     const categoryMatch = activeCategory === 'all' ||
@@ -319,9 +326,11 @@ function filterVehicles() {
 
     const conditionMatch = !condition ||
       card.dataset.condition === condition;
+    const searchMatch = !search ||
+  card.textContent.toLowerCase().includes(search);
 
     card.style.display =
-      categoryMatch && manufacturerMatch && conditionMatch ? '' : 'none';
+      categoryMatch && manufacturerMatch && conditionMatch && searchMatch ? '' : 'none';
   });
 }
 
@@ -342,6 +351,7 @@ document.addEventListener('click', event => {
 
 document.getElementById('manufacturer-filter').addEventListener('change', filterVehicles);
 document.getElementById('condition-filter').addEventListener('change', filterVehicles);
+  document.getElementById('vehicle-search').addEventListener('input', filterVehicles);
   document.getElementById('enquiryForm').addEventListener('submit', event => {
     event.preventDefault();
     const data = new FormData(event.target);
