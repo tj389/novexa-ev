@@ -341,6 +341,46 @@
     <button class="btn" type="submit">Submit supplier enquiry</button>
   </form>
 </section>
+    <section id="vehicle-submission" class="wrap" style="padding:50px 0">
+  <h2>Submit a Vehicle for Listing</h2>
+  <p>Suppliers can send vehicle information for NOVEXA EV review.</p>
+
+  <form action="mailto:YOUR_EMAIL@example.com" method="post" enctype="text/plain">
+    <p>
+      <label>Supplier company</label><br>
+      <input type="text" name="Supplier company" required>
+    </p>
+    <p>
+      <label>Vehicle make and model</label><br>
+      <input type="text" name="Vehicle" required>
+    </p>
+    <p>
+      <label>Year</label><br>
+      <input type="number" name="Year" min="1990" max="2035" required>
+    </p>
+    <p>
+      <label>Price and currency</label><br>
+      <input type="text" name="Price" placeholder="Example: USD 25,000" required>
+    </p>
+    <p>
+      <label>Vehicle condition</label><br>
+      <select name="Condition" required>
+        <option value="">Choose condition</option>
+        <option>Brand new</option>
+        <option>Used</option>
+      </select>
+    </p>
+    <p>
+      <label>Country where vehicle is located</label><br>
+      <input type="text" name="Country" required>
+    </p>
+    <p>
+      <label>Vehicle photo links</label><br>
+      <textarea name="Photo links" placeholder="Paste links to vehicle photos"></textarea>
+    </p>
+    <button class="btn" type="submit">Submit vehicle</button>
+  </form>
+</section>
   </section>
 
   <section id="contact">
