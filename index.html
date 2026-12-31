@@ -474,8 +474,10 @@ function filterVehicles() {
 
     card.style.display =
       categoryMatch && manufacturerMatch && conditionMatch && searchMatch ? '' : 'none';
-  });
-  function compareVehicles() {
+    });
+}
+
+function compareVehicles() {
   const selected = document.querySelectorAll('.compare-vehicle:checked');
   const result = document.getElementById('comparison-result');
 
@@ -510,8 +512,7 @@ function filterVehicles() {
   });
 
   output += '</table>';
-  result.innerHTML = output;
-  }
+    result.innerHTML = output;
 }
 
 
