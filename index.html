@@ -378,14 +378,38 @@
   <form action="mailto:novexaev.official01@gmail.com" method="post" enctype="text/plain">
     <p>
       <label>Supplier company</label><br>
+      <p>
+  <label>Supplier contact number</label><br>
+  <input type="tel" name="Supplier contact number" placeholder="+233..." required>
+      </p>
       <input type="text" name="Supplier company" required>
     </p>
     <p>
       <label>Vehicle make and model</label><br>
+      <p>
+  <label>Vehicle category</label><br>
+  <select name="Vehicle category" required>
+    <option value="">Choose category</option>
+    <option>SUV</option>
+    <option>Sedan</option>
+    <option>Hatchback</option>
+    <option>Pickup</option>
+    <option>Commercial</option>
+    <option>Other</option>
+  </select>
+      </p>
       <input type="text" name="Vehicle" required>
     </p>
     <p>
       <label>Year</label><br>
+      <p>
+  <label>Vehicle mileage (km)</label><br>
+        <p>
+  <label>Electric driving range (km)</label><br>
+  <input type="number" name="Electric range" min="0" placeholder="Example: 500">
+        </p>
+  <input type="number" name="Mileage" min="0" placeholder="Enter mileage">
+      </p>
       <input type="number" name="Year" min="1990" max="2035" required>
     </p>
     <p>
